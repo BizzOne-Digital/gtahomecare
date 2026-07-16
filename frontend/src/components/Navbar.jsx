@@ -9,6 +9,8 @@ const services = [
   { name: 'Respite Care', path: '/services/respite-care' },
   { name: '24-Hour Home Care', path: '/services/24-hour-home-care' },
   { name: 'Personal Care Services', path: '/services/personal-care-services' },
+  { name: 'Foot Spa & Nail Grooming', path: '/services/foot-spa-nail-grooming' },
+  { name: 'Physiotherapy', path: '/services/physiotherapy' },
 ];
 
 export default function Navbar() {

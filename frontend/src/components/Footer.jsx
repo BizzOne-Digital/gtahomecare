@@ -8,6 +8,8 @@ const services = [
   ['Respite Care', '/services/respite-care'],
   ['24-Hour Home Care', '/services/24-hour-home-care'],
   ['Personal Care Services', '/services/personal-care-services'],
+  ['Foot Spa & Nail Grooming', '/services/foot-spa-nail-grooming'],
+  ['Physiotherapy', '/services/physiotherapy'],
 ];
 
 export default function Footer() {

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Heart, Shield, Clock, Users, Phone, Star, CheckCircle, ArrowRight, Home, UserCheck, RefreshCw } from 'lucide-react';
+import { Heart, Shield, Clock, Users, Phone, Star, CheckCircle, ArrowRight, Home, UserCheck, RefreshCw, Footprints, Activity } from 'lucide-react';
 import ServiceCarousel from '../components/ServiceCarousel';
 
 const services = [
@@ -9,6 +9,8 @@ const services = [
   { icon: <RefreshCw size={26} color="var(--red)" />, title: 'Respite Care', desc: 'Temporary relief for family caregivers — rest easy knowing your loved one is in good hands.', path: '/services/respite-care' },
   { icon: <Clock size={26} color="var(--red)" />, title: '24-Hour Home Care', desc: 'Around-the-clock support from trained caregivers for those needing continuous care.', path: '/services/24-hour-home-care' },
   { icon: <Heart size={26} color="var(--red)" />, title: 'Personal Care Services', desc: 'Dignified assistance with bathing, grooming, hygiene, and mobility — done with compassion.', path: '/services/personal-care-services' },
+  { icon: <Footprints size={26} color="var(--red)" />, title: 'Foot Spa & Nail Grooming', desc: 'Relaxing foot spa and gentle nail grooming for seniors, done with care and hygiene in mind.', path: '/services/foot-spa-nail-grooming' },
+  { icon: <Activity size={26} color="var(--red)" />, title: 'Physiotherapy', desc: 'Professional physiotherapy to improve mobility, strength, and recovery in the comfort of home.', path: '/services/physiotherapy' },
 ];
 
 const whyUs = [
