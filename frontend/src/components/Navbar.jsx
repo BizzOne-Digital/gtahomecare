@@ -36,14 +36,10 @@ export default function Navbar() {
         boxShadow: scrolled ? '0 2px 20px rgba(0,0,0,0.1)' : '0 1px 0 rgba(0,0,0,0.06)',
         transition: 'all 0.3s'
       }}>
-        <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1rem 1.5rem' }}>
+        <div className="container navbar-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1rem 1.5rem' }}>
           {/* Logo */}
           <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <img src="/logo.PNG" alt="GTA Homecare Services" style={{ height: 48, width: 'auto' }} />
-            <div>
-              <div style={{ fontFamily: 'Baloo 2,sans-serif', fontWeight: 700, fontSize: '1.1rem', color: 'var(--red-dark)', lineHeight: 1.1 }}>GTA Homecare</div>
-              <div style={{ fontSize: '0.65rem', letterSpacing: '0.15em', color: 'var(--gold)', fontFamily: 'Poppins,sans-serif', fontWeight: 700, textTransform: 'uppercase' }}>Services</div>
-            </div>
+            <img src="/logonew.png" alt="GTA Homecare Services" style={{ height: 48, width: 'auto' }} />
           </Link>
 
           {/* Desktop nav */}
@@ -86,7 +82,7 @@ export default function Navbar() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <Link to="/booking" className="btn-primary" style={{ padding: '0.6rem 1.25rem', fontSize: '0.78rem' }}>Book Now</Link>
+            <Link to="/booking" className="btn-primary navbar-book-btn" style={{ padding: '0.6rem 1.25rem', fontSize: '0.78rem' }}>Book Now</Link>
             <button onClick={() => setMobileOpen(!mobileOpen)} style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'none', color: 'var(--text-dark)' }} className="mobile-toggle">
               {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -111,6 +107,13 @@ export default function Navbar() {
 
       <style>{`
         @media (max-width: 900px) { .desktop-nav { display: none !important; } .mobile-toggle { display: flex !important; } }
+        @media (max-width: 480px) {
+          .navbar-row { padding: 0.75rem 1rem !important; gap: 0.5rem; }
+          .navbar-book-btn { padding: 0.5rem 0.7rem !important; font-size: 0.68rem !important; gap: 4px !important; letter-spacing: 0.03em !important; }
+        }
+        @media (max-width: 360px) {
+          .navbar-book-btn { padding: 0.45rem 0.55rem !important; font-size: 0.62rem !important; }
+        }
       `}</style>
     </>
   );

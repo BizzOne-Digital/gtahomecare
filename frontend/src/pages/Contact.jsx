@@ -37,7 +37,7 @@ export default function ContactPage() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {[
                   { icon: <MapPin size={18} color="var(--red)" />, label: 'Address', val: '2231 Jane St, Toronto, ON M3M 1A5' },
-                  { icon: <Phone size={18} color="var(--red)" />, label: 'Phone', val: '+1 647 999 1348', href: 'tel:+16479991348' },
+                  { icon: <Phone size={18} color="var(--red)" />, label: 'Phone', val: '+1 416 910 0223', href: 'tel:+14169100223' },
                   { icon: <Mail size={18} color="var(--red)" />, label: 'Email', val: 'gtahomecaree@gmail.com', href: 'mailto:gtahomecaree@gmail.com' },
                   { icon: <Clock size={18} color="var(--red)" />, label: 'Hours', val: 'Available 24/7' },
                 ].map(item => (

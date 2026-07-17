@@ -49,8 +49,8 @@ export default function ServicePage({ title, subtitle, heroImg, intro, body, fea
                 <p style={{ fontFamily: 'Poppins,sans-serif', fontSize: '0.85rem', color: 'var(--text-mid)', marginBottom: '1rem', lineHeight: 1.7 }}>Contact us for a free assessment.</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   <Link to="/booking" className="btn-primary" style={{ justifyContent: 'center', fontSize: '0.8rem', padding: '0.75rem' }}>Book Free Assessment</Link>
-                  <a href="tel:+16479991348" className="btn-outline" style={{ justifyContent: 'center', fontSize: '0.8rem', padding: '0.75rem' }}>
-                    <Phone size={14} /> +1 647 999 1348
+                  <a href="tel:+14169100223" className="btn-outline" style={{ justifyContent: 'center', fontSize: '0.8rem', padding: '0.75rem' }}>
+                    <Phone size={14} /> +1 416 910 0223
                   </a>
                 </div>
               </div>
@@ -67,7 +67,7 @@ export default function ServicePage({ title, subtitle, heroImg, intro, body, fea
               <div style={{ background: '#111', borderRadius: 10, padding: '1.5rem', color: 'white' }}>
                 <div style={{ fontFamily: 'Poppins,sans-serif', fontSize: '0.7rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--gold)', marginBottom: '0.5rem' }}>Contact</div>
                 <div style={{ fontFamily: 'Poppins,sans-serif', fontSize: '0.82rem', color: 'rgba(255,255,255,0.6)', marginBottom: '0.5rem' }}>2231 Jane St, Toronto, ON</div>
-                <a href="tel:+16479991348" style={{ fontFamily: 'Baloo 2,sans-serif', fontSize: '1.25rem', color: 'white', textDecoration: 'none' }}>+1 647 999 1348</a>
+                <a href="tel:+14169100223" style={{ fontFamily: 'Baloo 2,sans-serif', fontSize: '1.25rem', color: 'white', textDecoration: 'none' }}>+1 416 910 0223</a>
                 <div style={{ fontFamily: 'Poppins,sans-serif', fontSize: '0.75rem', color: 'rgba(255,255,255,0.5)', marginTop: 4 }}>Available 24/7</div>
               </div>
             </div>

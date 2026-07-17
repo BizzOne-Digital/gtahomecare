@@ -64,7 +64,7 @@ export default function About() {
           <p style={{fontFamily:'Poppins,sans-serif',color:'rgba(255,255,255,0.75)',marginBottom:'2rem'}}>Contact us for a free, no-obligation assessment.</p>
           <div style={{display:'flex',justifyContent:'center',gap:12,flexWrap:'wrap'}}>
             <Link to="/booking" className="btn-gold">Book Free Assessment</Link>
-            <a href="tel:+16479991348" className="btn-outline-white" style={{display:'inline-flex',alignItems:'center',gap:6}}><Phone size={15}/> Call Us Now</a>
+            <a href="tel:+14169100223" className="btn-outline-white" style={{display:'inline-flex',alignItems:'center',gap:6}}><Phone size={15}/> Call Us Now</a>
           </div>
         </div>
       </section>

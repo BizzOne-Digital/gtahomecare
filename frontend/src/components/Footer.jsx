@@ -19,11 +19,7 @@ export default function Footer() {
         {/* Brand */}
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
-            <img src="/logo1.png" alt="GTA Homecare Services" style={{ height: 48, width: 'auto' }} />
-            <div>
-              <div style={{ fontFamily: 'Baloo 2,sans-serif', fontSize: '1.4rem', fontWeight: 700, color: 'white', lineHeight: 1.1 }}>GTA Homecare</div>
-              <div style={{ fontSize: '0.65rem', letterSpacing: '0.18em', color: 'var(--gold)', fontFamily: 'Poppins,sans-serif', fontWeight: 700, textTransform: 'uppercase' }}>Services</div>
-            </div>
+            <img src="/logonew.png" alt="GTA Homecare Services" style={{ height: 48, width: 'auto' }} />
           </div>
           <p style={{ fontFamily: 'Poppins,sans-serif', fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)', lineHeight: 1.7, marginBottom: '1.25rem' }}>
             Compassionate, trusted Filipino homecare support across the Greater Toronto Area.
@@ -71,7 +67,7 @@ export default function Footer() {
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             {[
               { icon: <MapPin size={14} />, val: '2231 Jane St, Toronto, ON M3M 1A5' },
-              { icon: <Phone size={14} />, val: '+1 647 999 1348', href: 'tel:+16479991348' },
+              { icon: <Phone size={14} />, val: '+1 416 910 0223', href: 'tel:+14169100223' },
               { icon: <Mail size={14} />, val: 'gtahomecaree@gmail.com', href: 'mailto:gtahomecaree@gmail.com' },
               { icon: <Clock size={14} />, val: 'Available 24/7' },
             ].map((item, i) => (

@@ -67,7 +67,7 @@ export default function BookingPage() {
           A care coordinator will contact you within 24 hours to confirm your assessment. Thank you for choosing GTA Homecare Services.
         </p>
         <div style={{ marginTop: '2rem' }}>
-          <a href="tel:+16479991348" className="btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+          <a href="tel:+14169100223" className="btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
             <Phone size={15} /> Call us anytime
           </a>
         </div>
@@ -257,7 +257,7 @@ export default function BookingPage() {
                 <Phone size={22} style={{ marginBottom: 10 }} />
                 <h4 style={{ fontFamily: 'Baloo 2,sans-serif', fontSize: '1.15rem', marginBottom: '0.5rem' }}>Prefer to Call?</h4>
                 <p style={{ fontFamily: 'Poppins,sans-serif', fontSize: '0.82rem', opacity: 0.8, marginBottom: '0.75rem', lineHeight: 1.6 }}>Available 24/7</p>
-                <a href="tel:+16479991348" style={{ fontFamily: 'Baloo 2,sans-serif', fontSize: '1.4rem', color: 'white', textDecoration: 'none', display: 'block' }}>+1 647 999 1348</a>
+                <a href="tel:+14169100223" style={{ fontFamily: 'Baloo 2,sans-serif', fontSize: '1.4rem', color: 'white', textDecoration: 'none', display: 'block' }}>+1 416 910 0223</a>
               </div>
               {[
                 { icon: <CheckCircle size={18} color="var(--red)" />, title: 'Free Assessment', desc: 'No cost, no obligation home visit.' },

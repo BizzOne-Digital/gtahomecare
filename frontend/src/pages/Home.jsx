@@ -124,7 +124,7 @@ export default function HomePage() {
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
                 <Link to="/about" className="btn-primary">Learn More</Link>
-                <a href="tel:+16479991348" className="btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <a href="tel:+14169100223" className="btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                   <Phone size={15} /> Call Us
                 </a>
               </div>
@@ -208,8 +208,8 @@ export default function HomePage() {
             <p style={{ fontFamily: 'Poppins,sans-serif', fontSize: '0.875rem', color: 'rgba(255,255,255,0.75)' }}>Our care coordinators are available 24/7.</p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-            <a href="tel:+16479991348" className="btn-gold" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <Phone size={16} /> +1 647 999 1348
+            <a href="tel:+14169100223" className="btn-gold" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Phone size={16} /> +1 416 910 0223
             </a>
             <Link to="/contact" className="btn-outline-white">Send a Message</Link>
           </div>
