@@ -1,13 +1,27 @@
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 
-const logsDir = path.join(__dirname, '..', 'logs');
-if (!fs.existsSync(logsDir)) fs.mkdirSync(logsDir, { recursive: true });
+let logsDir = null;
+try {
+  const preferredDir = path.join(__dirname, '..', 'logs');
+  fs.mkdirSync(preferredDir, { recursive: true });
+  logsDir = preferredDir;
+} catch {
+  try {
+    const fallbackDir = path.join(os.tmpdir(), 'gta-homecare-logs');
+    fs.mkdirSync(fallbackDir, { recursive: true });
+    logsDir = fallbackDir;
+  } catch {
+    logsDir = null; // filesystem is fully read-only (serverless) - console logging only
+  }
+}
 
-const errorLogFile = path.join(logsDir, 'error.log');
-const combinedLogFile = path.join(logsDir, 'combined.log');
+const errorLogFile = logsDir ? path.join(logsDir, 'error.log') : null;
+const combinedLogFile = logsDir ? path.join(logsDir, 'combined.log') : null;
 
 function write(file, line) {
+  if (!file) return;
   fs.appendFile(file, line + '\n', () => {});
 }
 
