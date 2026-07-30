@@ -9,9 +9,8 @@ router.post('/', async (req, res) => {
   try {
     const contact = new Contact(req.body);
     await contact.save();
-    res.status(201).json({ message: 'Message sent successfully' });
 
-    sendMail({
+    await sendMail({
       subject: `New Contact Message - ${contact.firstName} ${contact.lastName}`,
       html: `
         <h2>New Contact Form Message</h2>
@@ -21,6 +20,8 @@ router.post('/', async (req, res) => {
         <p><b>Message:</b><br/>${contact.message}</p>
       `,
     });
+
+    res.status(201).json({ message: 'Message sent successfully' });
   } catch (err) {
     logger.error('Contact submission failed', err);
     res.status(400).json({ message: err.message });

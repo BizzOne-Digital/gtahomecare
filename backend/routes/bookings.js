@@ -9,10 +9,9 @@ router.post('/', async (req, res) => {
   try {
     const booking = new Booking(req.body);
     await booking.save();
-    res.status(201).json({ message: 'Booking submitted successfully', id: booking._id });
 
     const requiredServices = (booking.carePlanServices || []).filter(s => s.required).map(s => s.service);
-    sendMail({
+    await sendMail({
       subject: `New Booking Request - ${booking.firstName} ${booking.lastName}`,
       html: `
         <h2>New Booking Request</h2>
@@ -30,6 +29,8 @@ router.post('/', async (req, res) => {
         <p><b>Additional Notes:</b> ${booking.additionalNotes || 'N/A'}</p>
       `,
     });
+
+    res.status(201).json({ message: 'Booking submitted successfully', id: booking._id });
   } catch (err) {
     logger.error('Booking submission failed', err);
     res.status(400).json({ message: err.message });
