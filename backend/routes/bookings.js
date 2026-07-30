@@ -1,6 +1,8 @@
 const router = require('express').Router();
 const Booking = require('../models/Booking');
 const auth = require('../middleware/auth');
+const { sendMail } = require('../utils/mailer');
+const logger = require('../utils/logger');
 
 // Public - Submit booking
 router.post('/', async (req, res) => {
@@ -8,7 +10,28 @@ router.post('/', async (req, res) => {
     const booking = new Booking(req.body);
     await booking.save();
     res.status(201).json({ message: 'Booking submitted successfully', id: booking._id });
+
+    const requiredServices = (booking.carePlanServices || []).filter(s => s.required).map(s => s.service);
+    sendMail({
+      subject: `New Booking Request - ${booking.firstName} ${booking.lastName}`,
+      html: `
+        <h2>New Booking Request</h2>
+        <p><b>Name:</b> ${booking.firstName} ${booking.lastName}</p>
+        <p><b>Email:</b> ${booking.email}</p>
+        <p><b>Phone:</b> ${booking.phone}</p>
+        <p><b>Address:</b> ${booking.address || ''}, ${booking.city || ''} ${booking.postalCode || ''}</p>
+        <p><b>Preferred Date/Time:</b> ${booking.preferredDate || 'N/A'} - ${booking.preferredTime || 'N/A'}</p>
+        <p><b>Client Name:</b> ${booking.clientName || 'N/A'}</p>
+        <p><b>Client Age:</b> ${booking.clientAge || 'N/A'}</p>
+        <p><b>Relationship:</b> ${booking.clientRelationship || 'N/A'}</p>
+        <p><b>Service Type:</b> ${booking.serviceType || 'N/A'}</p>
+        <p><b>Client Condition/Concerns:</b><br/>${booking.clientInfo || 'N/A'}</p>
+        <p><b>Care Plan Services Required:</b><br/>${requiredServices.length ? requiredServices.join('<br/>') : 'None selected'}</p>
+        <p><b>Additional Notes:</b> ${booking.additionalNotes || 'N/A'}</p>
+      `,
+    });
   } catch (err) {
+    logger.error('Booking submission failed', err);
     res.status(400).json({ message: err.message });
   }
 });
@@ -34,6 +57,7 @@ router.get('/', auth, async (req, res) => {
       .limit(Number(limit));
     res.json({ bookings, total, pages: Math.ceil(total / limit) });
   } catch (err) {
+    logger.error('Booking request failed', err);
     res.status(500).json({ message: err.message });
   }
 });
@@ -45,6 +69,7 @@ router.get('/:id', auth, async (req, res) => {
     if (!booking) return res.status(404).json({ message: 'Booking not found' });
     res.json(booking);
   } catch (err) {
+    logger.error('Booking request failed', err);
     res.status(500).json({ message: err.message });
   }
 });
@@ -55,6 +80,7 @@ router.put('/:id', auth, async (req, res) => {
     const booking = await Booking.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after' });
     res.json(booking);
   } catch (err) {
+    logger.error('Booking request failed', err);
     res.status(500).json({ message: err.message });
   }
 });
@@ -65,6 +91,7 @@ router.delete('/:id', auth, async (req, res) => {
     await Booking.findByIdAndDelete(req.params.id);
     res.json({ message: 'Booking deleted' });
   } catch (err) {
+    logger.error('Booking request failed', err);
     res.status(500).json({ message: err.message });
   }
 });

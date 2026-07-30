@@ -1,6 +1,8 @@
 const router = require('express').Router();
 const Contact = require('../models/Contact');
 const auth = require('../middleware/auth');
+const { sendMail } = require('../utils/mailer');
+const logger = require('../utils/logger');
 
 // Public - Submit contact
 router.post('/', async (req, res) => {
@@ -8,7 +10,19 @@ router.post('/', async (req, res) => {
     const contact = new Contact(req.body);
     await contact.save();
     res.status(201).json({ message: 'Message sent successfully' });
+
+    sendMail({
+      subject: `New Contact Message - ${contact.firstName} ${contact.lastName}`,
+      html: `
+        <h2>New Contact Form Message</h2>
+        <p><b>Name:</b> ${contact.firstName} ${contact.lastName}</p>
+        <p><b>Email:</b> ${contact.email}</p>
+        <p><b>Phone:</b> ${contact.phone || 'N/A'}</p>
+        <p><b>Message:</b><br/>${contact.message}</p>
+      `,
+    });
   } catch (err) {
+    logger.error('Contact submission failed', err);
     res.status(400).json({ message: err.message });
   }
 });
@@ -21,6 +35,7 @@ router.get('/', auth, async (req, res) => {
     const contacts = await Contact.find(query).sort({ createdAt: -1 });
     res.json(contacts);
   } catch (err) {
+    logger.error('Contact request failed', err);
     res.status(500).json({ message: err.message });
   }
 });
@@ -31,6 +46,7 @@ router.put('/:id', auth, async (req, res) => {
     const contact = await Contact.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after' });
     res.json(contact);
   } catch (err) {
+    logger.error('Contact request failed', err);
     res.status(500).json({ message: err.message });
   }
 });
@@ -41,6 +57,7 @@ router.delete('/:id', auth, async (req, res) => {
     await Contact.findByIdAndDelete(req.params.id);
     res.json({ message: 'Deleted' });
   } catch (err) {
+    logger.error('Contact request failed', err);
     res.status(500).json({ message: err.message });
   }
 });

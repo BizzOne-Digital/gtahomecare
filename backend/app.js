@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const logger = require('./utils/logger');
 
 const app = express();
 
@@ -25,5 +26,11 @@ app.use('/api/gallery', require('./routes/gallery'));
 app.use('/api/testimonials', require('./routes/testimonials'));
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok', message: 'GTA Homecare API running' }));
+
+// Global error handler - catches anything not handled inside routes
+app.use((err, req, res, next) => {
+  logger.error(`Unhandled error on ${req.method} ${req.originalUrl}`, err);
+  res.status(err.status || 500).json({ message: err.message || 'Something went wrong' });
+});
 
 module.exports = app;
